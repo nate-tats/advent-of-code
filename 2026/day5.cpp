@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include <set>
 #include <vector>
 #include <tuple>
@@ -15,18 +16,18 @@ struct Microwave {
     std::vector<std::vector<int>> button_data;
 
     void add_button(std::string s) {
-        if (s[0] == '*')
-            button_data.push_back({'m', s[1]-'0', 0});        // multiply
-        else if (s[0] == '/')
-            button_data.push_back({'d', s[1]-'0', 0});        // divide
-        else if (s[1] == '-')
-            button_data.push_back({'r', s[0]-'0', s[3]-'0'}); // replace
-        else if (s[0] >= '0' && s[0] <= '9')
-            button_data.push_back({'a', s[0]-'0', 0});        // append; needs to be after replace
-        else if (s[0] == 'o')
+        if (s[1] == '*')
+            button_data.push_back({'m', s[2]-'0', 0});        // multiply
+        else if (s[1] == '/')
+            button_data.push_back({'d', s[2]-'0', 0});        // divide
+        else if (s[2] == '-')
+            button_data.push_back({'r', s[1]-'0', s[4]-'0'}); // replace
+        else if (s[1] >= '0' && s[1] <= '9')
+            button_data.push_back({'a', s[1]-'0', 0});        // append; needs to be after replace
+        else if (s[1] == 'o')
             button_data.push_back({'o', 0, 0});               // octal
-        else if (s[0] == 'b')
-            button_data.push_back({'b', 0, 0});               // backspace    
+        else if (s[1] == 'b')
+            button_data.push_back({'b', 0, 0});               // backspace   
     }
 
     void press_button (int idx, int depth) {
@@ -103,18 +104,10 @@ int main() {
     std::set<int> times;
     int ans = 0;
 
-    std::cout << "Enter buttons (with d[ immediately after last button): ";
-
-    while (1) {
-        std::string s;
-        std::getline(std::cin, s, '[');
-        if (s[0] == 'd')
-            break;
-        else {
-            std::getline(std::cin, s, ']');
-            m.add_button(s);
-        }
-    }
+    std::ifstream file("input.txt");
+    std::string s;
+    while (file >> s)
+        m.add_button(s);
 
     // PART 1
 

@@ -1,19 +1,15 @@
 #include <iostream>
-#include <map>
+#include <fstream>
+#include <unordered_map>
 
 int main(){
 
-    std::map<int, int> freq;    // frequency of all ids
+    std::unordered_map<int, int> freq;    // frequency of all ids
+    std::fstream file("input.txt");
     int x;
 
-    std::cout << "Enter your ids, one per line (-1 to stop):" << std::endl;
-    std::cin >> x;
-
-    while(x != -1) {
+    while(file >> x)
         freq[x]++;
-        std::cout << "Next: ";
-        std::cin >> x;
-    }
     
     // PART 1
 
@@ -34,11 +30,11 @@ int main(){
             modes[2] = id;
     }
 
+    freq.erase(-1);     // checking creates an entry!
     std::cout << "Product of the three modes: " << modes[0] * modes[1] * modes[2] << std::endl;
 
     // PART 2
-
-    freq.erase(-1);                                     // checking creates an entry!  
+    
     int antimodes[] = {modes[0], modes[0], modes[0]};
 
     for (auto [id, count] : freq) {     // get antimodes via linear search

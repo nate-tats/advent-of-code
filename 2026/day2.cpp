@@ -1,15 +1,16 @@
 #include <iostream>
+#include <fstream>
 #include <string>
-#include <map>
+#include <unordered_map>
 
 int main() {
 
     int distance = 0, pos = 0;
     char cycle[] = {'r', 'o', 'y', 'g', 'b', 'v'};
 
+    std::ifstream file("input.txt");
     std::string path;
-    std::cout << "Enter path: ";
-    std::cin >> path;
+    file >> path;
 
     // PART 1
 
@@ -23,7 +24,7 @@ int main() {
 
     // PART 2
 
-    std::map<char, int> freq;
+    std::unordered_map<char, int> freq;
     for (const auto& p : path) freq[p]++;
 
     int max_distance =  6 * ( freq['r'] + freq['o'] + freq['y'] + 

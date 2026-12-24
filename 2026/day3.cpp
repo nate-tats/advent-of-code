@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include <vector>
 #include <string>
 
@@ -10,21 +11,17 @@ int main() {
     std::vector<std::vector<int>> trees;
     int ans1 = 0, ans2 = 0;
 
-    std::cout << "Enter map (d for done):" << std::endl;
+    std::ifstream file("input.txt");
     std::string row;
     int y = 0;
     
-    while (1) {
-        std::cin >> row;                        // NB: std::cin leaves the newline in the buffer! 
-        if (row[0] == 'd') break;
-
+    while (file >> row) {
         trees.push_back({});
 
         for (int x = 0; x < row.length(); x++) {
             if (row[x] == '#')
                 trees[y].push_back(x);          // insert tree at (x,y)
         }
-
         y++;
 
         /* DEBUG
@@ -32,7 +29,6 @@ int main() {
         for (auto x : trees[y-1]) std::cout << x << " ";
         std::cout << std::endl;
         */
-
     }
 
     // PART 1

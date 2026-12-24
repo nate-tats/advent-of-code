@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include <string>
 
 //  ALGORITHM
@@ -28,15 +29,11 @@ int main() {
 
     int ans1 = 0, ans2 = 0;
     
-    std::cout << "Input (d for done): " << std::endl;
-    std::string full_bar;
+    std::ifstream file("input.txt");
+    std::string long_bar, bar;
     
-    while (1) {
-        std::string bar;
-        std::cin >> bar;
-        if (bar[0] == 'd') break;
-
-        full_bar.append(bar);
+    while (file >> bar) {
+        long_bar.append(bar);
         
         for (int n = 1; n <= bar.length(); n++) {
             if (valid_seq_length(n, bar)) {
@@ -46,8 +43,8 @@ int main() {
         }
     }
     
-    for (int n = 1; n <= full_bar.length(); n++) {
-        if (valid_seq_length(n, full_bar)) {
+    for (int n = 1; n <= long_bar.length(); n++) {
+        if (valid_seq_length(n, long_bar)) {
             ans2 = n;
             break;
         }
