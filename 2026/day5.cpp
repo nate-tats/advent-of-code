@@ -15,8 +15,6 @@ struct Microwave {
     std::vector<std::vector<int>> button_data;
 
     void add_button(std::string s) {
-        std::getline(std::cin, s, ']');
-
         if (s[0] == '*')
             button_data.push_back({'m', s[1]-'0', 0});        // multiply
         else if (s[0] == '/')
@@ -51,6 +49,7 @@ struct Microwave {
             case 'r': 
                 if (time == 0 && button_data[idx][1] == 0) {    // account for case where "0" is displayed
                     new_time = button_data[idx][2]; 
+
                 } else {                
                     while (temp_time > 0){
                         if (temp_time % 10 == button_data[idx][1])
@@ -62,7 +61,6 @@ struct Microwave {
                         temp_time /= 10;
                     }
                 }
-
                 break;
 
             case 'o':
@@ -78,7 +76,7 @@ struct Microwave {
                 break;
         }
 
-        if (depth > 0 || new_time < 10000)
+        if (depth > 0 || new_time < 10000)      // ignore too high new_time for part 2
             time = new_time;
     }
 
@@ -90,56 +88,58 @@ void search(Microwave m, int depth, int idx, std::set<int>& times) {
     if (depth < 0 && times.count(m.time))
         return;
     else
-        times.insert(m.time);
+        times.insert(m.time);                               // add new time
 
     if (depth == 1)
         return;
 
-    // recurse
-    for (int idx = 0; idx < m.button_data.size(); idx++)
+    for (int idx = 0; idx < m.button_data.size(); idx++)    // recurse
         search(m, depth-1, idx, times);
 }
 
 int main() {
 
     Microwave m;
-    std::set<int> times1, times2;
-    int ans1 = 0, ans2 = 0;
+    std::set<int> times;
+    int ans = 0;
 
-    std::cout << "Enter buttons (with \"d[\" immediately after last button): ";
+    std::cout << "Enter buttons (with d[ immediately after last button): ";
 
     while (1) {
-
         std::string s;
         std::getline(std::cin, s, '[');
         if (s[0] == 'd')
             break;
-        else
+        else {
+            std::getline(std::cin, s, ']');
             m.add_button(s);
+        }
     }
 
     // PART 1
 
     for (int idx = 0; idx < m.button_data.size(); idx++)   // index of button_data
-        search(m, 3, idx, times1);
+        search(m, 3, idx, times);
 
-    for (int t : times1) {
-        ans1 += t;
+    for (int t : times) {
+        ans += t;
         // std::cout << t << " ";
     }
 
+    std::cout << "Part 1: " << ans << std::endl;
+
     // PART 2
 
-    m.time = 0;
+    m.time = ans = 0;
+    times.clear();
 
     for (int idx = 0; idx < m.button_data.size(); idx++)   // index of button_data
-        search(m, -1, idx, times2);
+        search(m, -1, idx, times);
 
-    for (int t : times2) {
-        ans2 += t;
+    for (int t : times) {
+        ans += t;
     }
 
-    std::cout << "Part 1: " << ans1 << std::endl;
-    std::cout << "Part 2: " << ans2 << std::endl;
+    std::cout << "Part 2: " << ans << std::endl;
 
 }

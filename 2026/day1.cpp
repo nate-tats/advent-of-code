@@ -3,7 +3,7 @@
 
 int main(){
 
-    std::map<int, int> freq;    // map storing frequency of all ids
+    std::map<int, int> freq;    // frequency of all ids
     int x;
 
     std::cout << "Enter your ids, one per line (-1 to stop):" << std::endl;
@@ -38,10 +38,10 @@ int main(){
 
     // PART 2
 
-    int antimodes[] = {modes[0], modes[0], modes[0]};   // larger than input size
-    freq.erase(-1);                                     // checking creates a KV pair!  
+    freq.erase(-1);                                     // checking creates an entry!  
+    int antimodes[] = {modes[0], modes[0], modes[0]};
 
-    for (auto [id, count] : freq) {     // get modes via linear search
+    for (auto [id, count] : freq) {     // get antimodes via linear search
 
         if (freq[id] < freq[antimodes[0]]) {
             antimodes[2] = antimodes[1];
